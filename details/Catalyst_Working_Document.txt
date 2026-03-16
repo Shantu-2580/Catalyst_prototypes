@@ -1,0 +1,30 @@
+﻿
+CATALYST – WORKING DOCUMENT
+1. Tech Stack
+Frontend: Flutter (Mobile &amp; Web)
+Backend: FastAPI (Python)
+Database: PostgreSQL
+Hosting: Render / Netlify / Supabase
+2. System Architecture
+Flutter Mobile App &amp; Web App → FastAPI Backend → PostgreSQL Database.
+Single backend serves both platforms.
+3. Core Functional Modules
+User Registration &amp; Profile Setup
+Event Selection
+Team Creation with Slot Definition
+Recommendation Engine
+Join Request Management
+4. Database Schema
+Tables:
+1. Users
+2. Events
+3. Teams
+4. TeamSlots
+5. JoinRequests
+5. Recommendation Logic
+Compatibility calculated using:
+Skill Overlap
+Availability Match
+Commitment Alignment
+Weighted scoring model ensures transparent ranking.
+

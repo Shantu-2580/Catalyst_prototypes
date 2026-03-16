@@ -1,0 +1,19 @@
+﻿
+CATALYST – DESIGN DOCUMENT
+1. Design Philosophy
+Catalyst follows a structured and professional design approach focused on clarity, usability, and trust. The interface uses a clean card-based layout with minimal distractions to ensure transparency and readability.
+2. Color System and Theme
+Primary Color: Deep Blue (#2563EB) representing trust and reliability.
+Secondary Accent: Teal (#14B8A6) for collaboration indicators.
+Background: Light Gray (#F8FAFC).
+Card Surface: White (#FFFFFF) with subtle border (#E5E7EB).
+3. Typography
+Font: Times New Roman
+Title: 20–24px Bold
+Body Text: 12–16px
+Clear visual hierarchy maintained across screens.
+4. UI Structure
+All screens follow structured layout:
+Scaffold → SafeArea → Padding (16px) → Card-based Sections.
+Spacing system ensures visual consistency.
+

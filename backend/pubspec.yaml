@@ -1,0 +1,10 @@
+name: catalyst_backend
+description: Embedded example backend logic for the Catalyst Flutter app
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  collection: ^1.18.0

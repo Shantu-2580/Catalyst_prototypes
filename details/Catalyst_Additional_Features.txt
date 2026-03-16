@@ -1,0 +1,14 @@
+﻿
+CATALYST – ADDITIONAL FEATURES DOCUMENT
+1. Advanced Filtering System
+Filters based on skills, availability, commitment, and gender.
+Female Candidate Filter: Enables filtering teams requiring at least one or two female members to meet hackathon diversity requirements.
+2. Analytics Dashboard
+Displays total users, total teams, average match score, and gender distribution.
+3. GitHub Skill Verification
+Optional feature to verify skills using GitHub repository analysis.
+4. Notification System
+Join request alerts, slot updates, and team status notifications.
+5. Organizer Panel
+Web-based dashboard for event organizers to monitor teams and enforce rules.
+

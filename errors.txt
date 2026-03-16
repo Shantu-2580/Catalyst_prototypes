@@ -1,0 +1,41 @@
+error: The named parameter 'primaryColor' is required, but there's no corresponding argument in lib\core\theme.dart:55:9 (missing_required_argument)
+error: The named parameter 'secondaryColor' is required, but there's no corresponding argument in lib\core\theme.dart:55:9 (missing_required_argument)
+error: The named parameter 'primary' isn't defined in lib\core\theme.dart:59:11 (undefined_named_parameter)
+error: The named parameter 'secondary' isn't defined in lib\core\theme.dart:60:11 (undefined_named_parameter)
+error: The named parameter 'primaryColor' is required, but there's no corresponding argument in lib\core\theme.dart:119:9 (missing_required_argument)
+error: The named parameter 'secondaryColor' is required, but there's no corresponding argument in lib\core\theme.dart:119:9 (missing_required_argument)
+error: The named parameter 'primary' isn't defined in lib\core\theme.dart:123:11 (undefined_named_parameter)
+error: The named parameter 'secondary' isn't defined in lib\core\theme.dart:124:11 (undefined_named_parameter)
+error: The named parameter 'primaryColor' is required, but there's no corresponding argument in lib\core\theme.dart:259:12 (missing_required_argument)
+error: The named parameter 'secondaryColor' is required, but there's no corresponding argument in lib\core\theme.dart:259:12 (missing_required_argument)
+error: The named parameter 'primary' isn't defined in lib\core\theme.dart:263:7 (undefined_named_parameter)
+error: The named parameter 'secondary' isn't defined in lib\core\theme.dart:264:7 (undefined_named_parameter)
+error: The getter 'isLoading' isn't defined for the type 'EventProvider' in lib\screens\admin_dashboard_screen.dart:52:29 (undefined_getter)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\event_selection_screen.dart:51:66 (undefined_getter)
+error: The getter 'isLoading' isn't defined for the type 'EventProvider' in lib\screens\events_tab.dart:55:27 (undefined_getter)
+error: The named parameter 'userId' isn't defined in lib\screens\events_tab.dart:118:61 (undefined_named_parameter)
+error: The method 'loadMyTeam' isn't defined for the type 'TeamProvider' in lib\screens\events_tab.dart:122:30 (undefined_method)
+error: The named parameter 'userId' isn't defined in lib\screens\events_tab.dart:153:37 (undefined_named_parameter)
+error: The method 'loadMyTeam' isn't defined for the type 'TeamProvider' in lib\screens\events_tab.dart:157:36 (undefined_method)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\events_tab.dart:199:54 (undefined_getter)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\events_tab.dart:270:66 (undefined_getter)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\events_tab.dart:300:54 (undefined_getter)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\events_tab.dart:305:54 (undefined_getter)
+error: The getter 'isLoading' isn't defined for the type 'RecommendationProvider' in lib\screens\home_tab.dart:52:25 (undefined_getter)
+error: The named parameter 'userId' isn't defined in lib\screens\home_tab.dart:59:23 (undefined_named_parameter)
+error: The method 'loadMyTeam' isn't defined for the type 'TeamProvider' in lib\screens\home_tab.dart:61:40 (undefined_method)
+error: Too many positional arguments: 1 expected, but 2 found in lib\screens\home_tab.dart:102:55 (extra_positional_arguments)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\home_tab.dart:179:54 (undefined_getter)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\home_tab.dart:278:54 (undefined_getter)
+error: The argument type 'List<void>' can't be assigned to the parameter type 'Iterable<Future<dynamic>>'.  in lib\screens\main_shell.dart:65:25 (argument_type_not_assignable)
+error: The named parameter 'userId' isn't defined in lib\screens\main_shell.dart:68:52 (undefined_named_parameter)
+error: The method 'loadMyTeam' isn't defined for the type 'TeamProvider' in lib\screens\main_shell.dart:70:40 (undefined_method)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\profile_tab.dart:152:84 (undefined_getter)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\profile_tab.dart:187:56 (undefined_getter)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\profile_tab.dart:215:54 (undefined_getter)
+error: The getter 'gender' isn't defined for the type 'User' in lib\screens\profile_view_screen.dart:65:37 (undefined_getter)
+error: The getter 'gender' isn't defined for the type 'User' in lib\screens\profile_view_screen.dart:68:37 (undefined_getter)
+error: The getter 'isLoadingTeam' isn't defined for the type 'TeamProvider' in lib\screens\teams_tab.dart:54:26 (undefined_getter)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\teams_tab.dart:140:56 (undefined_getter)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\teams_tab.dart:198:54 (undefined_getter)
+error: The getter 'borderColorRadius' isn't defined for the type 'AppTheme' in lib\screens\teams_tab.dart:421:54 (undefined_getter)

@@ -1,0 +1,1264 @@
+﻿diff --git a/lib/core/theme.dart b/lib/core/theme.dart
+index 9167681..47e3f3c 100644
+--- a/lib/core/theme.dart
++++ b/lib/core/theme.dart
+@@ -1,22 +1,29 @@
+ import 'package:flutter/material.dart';
+ 
+ class AppTheme {
+-  static const Color backgroundColor = Color(0xFFF8FAFC);
++  // We keep constants mapped to light mode for backward compatibility
++  // where "const" is deeply needed, but ideally we migrate to Theme.of(context)
++  static const Color backgroundColor = Color(0xFFF9F7F2);
+   static const Color cardColor = Color(0xFFFFFFFF);
+   static const Color borderColor = Color(0xFFE5E7EB);
+-  static const Color primaryColor = Color(0xFF2563EB);
+-  static const Color textPrimary = Color(0xFF1F2937);
++  static const Color primaryColor = Color(0xFF1152D4);
++  static const Color secondaryColor = Color(0xFF2A9D8F);
++  static const Color successColor = Color(0xFF52B788);
++  static const Color warningColor = Color(0xFFF4A261);
++  static const Color adminGoldColor = Color(0xFFECB613);
++  static const Color textPrimary = Color(0xFF1A1A2E);
+   static const Color textSecondary = Color(0xFF6B7280);
++  
+   static const double borderRadius = 12.0;
+ 
+   static ThemeData get lightTheme {
+     return ThemeData(
+       useMaterial3: true,
+-      colorScheme: ColorScheme.light(
++      brightness: Brightness.light,
++      colorScheme: const ColorScheme.light(
+         primary: primaryColor,
+-        secondary: primaryColor,
++        secondary: secondaryColor,
+         surface: cardColor,
+-        background: backgroundColor,
+       ),
+       scaffoldBackgroundColor: backgroundColor,
+       cardTheme: CardThemeData(
+@@ -27,64 +34,10 @@ class AppTheme {
+           side: const BorderSide(color: borderColor, width: 1),
+         ),
+       ),
+-      elevatedButtonTheme: ElevatedButtonThemeData(
+-        style: ElevatedButton.styleFrom(
+-          backgroundColor: primaryColor,
+-          foregroundColor: Colors.white,
+-          elevation: 0,
+-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+-          shape: RoundedRectangleBorder(
+-            borderRadius: BorderRadius.circular(borderRadius),
+-          ),
+-          textStyle: const TextStyle(
+-            fontSize: 16,
+-            fontWeight: FontWeight.w600,
+-          ),
+-        ),
+-      ),
+-      outlinedButtonTheme: OutlinedButtonThemeData(
+-        style: OutlinedButton.styleFrom(
+-          foregroundColor: primaryColor,
+-          side: const BorderSide(color: primaryColor, width: 1.5),
+-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+-          shape: RoundedRectangleBorder(
+-            borderRadius: BorderRadius.circular(borderRadius),
+-          ),
+-          textStyle: const TextStyle(
+-            fontSize: 16,
+-            fontWeight: FontWeight.w600,
+-          ),
+-        ),
+-      ),
+-      inputDecorationTheme: InputDecorationTheme(
+-        filled: true,
+-        fillColor: cardColor,
+-        border: OutlineInputBorder(
+-          borderRadius: BorderRadius.circular(borderRadius),
+-          borderSide: const BorderSide(color: borderColor),
+-        ),
+-        enabledBorder: OutlineInputBorder(
+-          borderRadius: BorderRadius.circular(borderRadius),
+-          borderSide: const BorderSide(color: borderColor),
+-        ),
+-        focusedBorder: OutlineInputBorder(
+-          borderRadius: BorderRadius.circular(borderRadius),
+-          borderSide: const BorderSide(color: primaryColor, width: 2),
+-        ),
+-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+-      ),
+-      chipTheme: ChipThemeData(
+-        backgroundColor: backgroundColor,
+-        selectedColor: primaryColor.withOpacity(0.1),
+-        side: const BorderSide(color: borderColor),
+-        labelStyle: const TextStyle(
+-          fontSize: 14,
+-          fontWeight: FontWeight.w500,
+-        ),
+-        shape: RoundedRectangleBorder(
+-          borderRadius: BorderRadius.circular(8),
+-        ),
+-      ),
++      elevatedButtonTheme: _elevatedButtonTheme(primaryColor),
++      outlinedButtonTheme: _outlinedButtonTheme(primaryColor),
++      inputDecorationTheme: _inputDecorationTheme(cardColor, borderColor, primaryColor),
++      chipTheme: _chipTheme(backgroundColor, primaryColor, borderColor),
+       appBarTheme: const AppBarTheme(
+         backgroundColor: cardColor,
+         foregroundColor: textPrimary,
+@@ -96,59 +49,247 @@ class AppTheme {
+           fontWeight: FontWeight.w600,
+         ),
+       ),
+-      tabBarTheme: TabBarThemeData(
+-        labelColor: primaryColor,
+-        unselectedLabelColor: textSecondary,
+-        indicatorSize: TabBarIndicatorSize.tab,
+-        indicator: const UnderlineTabIndicator(
+-          borderSide: BorderSide(color: primaryColor, width: 2),
+-        ),
+-        labelStyle: const TextStyle(
+-          fontSize: 15,
+-          fontWeight: FontWeight.w600,
+-        ),
+-        unselectedLabelStyle: const TextStyle(
+-          fontSize: 15,
+-          fontWeight: FontWeight.w500,
++      tabBarTheme: _tabBarTheme(primaryColor, textSecondary),
++      textTheme: _textTheme(textPrimary, textSecondary),
++      extensions: const [
++        AppColors(
++          backgroundColor: backgroundColor,
++          cardColor: cardColor,
++          borderColor: borderColor,
++          primaryColor: primaryColor,
++          secondaryColor: secondaryColor,
++          successColor: successColor,
++          warningColor: warningColor,
++          adminGoldColor: adminGoldColor,
++          textPrimary: textPrimary,
++          textSecondary: textSecondary,
+         ),
++      ],
++    );
++  }
++
++  static ThemeData get darkTheme {
++    const dBackground = Color(0xFF121212);
++    const dCard = Color(0xFF1E1E1E);
++    const dBorder = Color(0xFF333333);
++    const dPrimary = Color(0xFF3D7AF5);
++    const dSecondary = Color(0xFF4AC2B7);
++    const dSuccess = Color(0xFF65D2A0);
++    const dWarning = Color(0xFFF9C187);
++    const dAdminGold = Color(0xFFFFD150);
++    const dTextPrimary = Color(0xFFE5E5E5);
++    const dTextSecondary = Color(0xFFA0A0A0);
++
++    return ThemeData(
++      useMaterial3: true,
++      brightness: Brightness.dark,
++      colorScheme: const ColorScheme.dark(
++        primary: dPrimary,
++        secondary: dSecondary,
++        surface: dCard,
++        onSurface: dTextPrimary,
+       ),
+-      textTheme: const TextTheme(
+-        headlineLarge: TextStyle(
+-          fontSize: 28,
+-          fontWeight: FontWeight.w700,
+-          color: textPrimary,
+-        ),
+-        headlineMedium: TextStyle(
+-          fontSize: 22,
+-          fontWeight: FontWeight.w600,
+-          color: textPrimary,
++      scaffoldBackgroundColor: dBackground,
++      cardTheme: CardThemeData(
++        color: dCard,
++        elevation: 0,
++        shape: RoundedRectangleBorder(
++          borderRadius: BorderRadius.circular(borderRadius),
++          side: const BorderSide(color: dBorder, width: 1),
+         ),
+-        titleLarge: TextStyle(
++      ),
++      elevatedButtonTheme: _elevatedButtonTheme(dPrimary),
++      outlinedButtonTheme: _outlinedButtonTheme(dPrimary),
++      inputDecorationTheme: _inputDecorationTheme(dCard, dBorder, dPrimary),
++      chipTheme: _chipTheme(dBackground, dPrimary, dBorder),
++      appBarTheme: const AppBarTheme(
++        backgroundColor: dCard,
++        foregroundColor: dTextPrimary,
++        elevation: 0,
++        centerTitle: true,
++        titleTextStyle: TextStyle(
++          color: dTextPrimary,
+           fontSize: 18,
+           fontWeight: FontWeight.w600,
+-          color: textPrimary,
+-        ),
+-        titleMedium: TextStyle(
+-          fontSize: 16,
+-          fontWeight: FontWeight.w600,
+-          color: textPrimary,
+         ),
+-        bodyLarge: TextStyle(
+-          fontSize: 16,
+-          fontWeight: FontWeight.w400,
+-          color: textPrimary,
++      ),
++      tabBarTheme: _tabBarTheme(dPrimary, dTextSecondary),
++      textTheme: _textTheme(dTextPrimary, dTextSecondary),
++      extensions: const [
++        AppColors(
++          backgroundColor: dBackground,
++          cardColor: dCard,
++          borderColor: dBorder,
++          primaryColor: dPrimary,
++          secondaryColor: dSecondary,
++          successColor: dSuccess,
++          warningColor: dWarning,
++          adminGoldColor: dAdminGold,
++          textPrimary: dTextPrimary,
++          textSecondary: dTextSecondary,
+         ),
+-        bodyMedium: TextStyle(
+-          fontSize: 14,
+-          fontWeight: FontWeight.w400,
+-          color: textSecondary,
++      ],
++    );
++  }
++
++  // Helper methods to reuse styles
++  static ElevatedButtonThemeData _elevatedButtonTheme(Color primary) {
++    return ElevatedButtonThemeData(
++      style: ElevatedButton.styleFrom(
++        backgroundColor: primary,
++        foregroundColor: Colors.white,
++        elevation: 0,
++        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
++        shape: RoundedRectangleBorder(
++          borderRadius: BorderRadius.circular(borderRadius),
+         ),
+-        labelLarge: TextStyle(
+-          fontSize: 14,
+-          fontWeight: FontWeight.w500,
+-          color: textSecondary,
++        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
++      ),
++    );
++  }
++
++  static OutlinedButtonThemeData _outlinedButtonTheme(Color primary) {
++    return OutlinedButtonThemeData(
++      style: OutlinedButton.styleFrom(
++        foregroundColor: primary,
++        side: BorderSide(color: primary, width: 1.5),
++        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
++        shape: RoundedRectangleBorder(
++          borderRadius: BorderRadius.circular(borderRadius),
+         ),
++        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
++      ),
++    );
++  }
++
++  static InputDecorationTheme _inputDecorationTheme(Color card, Color border, Color primary) {
++    return InputDecorationTheme(
++      filled: true,
++      fillColor: card,
++      border: OutlineInputBorder(
++        borderRadius: BorderRadius.circular(borderRadius),
++        borderSide: BorderSide(color: border),
++      ),
++      enabledBorder: OutlineInputBorder(
++        borderRadius: BorderRadius.circular(borderRadius),
++        borderSide: BorderSide(color: border),
+       ),
++      focusedBorder: OutlineInputBorder(
++        borderRadius: BorderRadius.circular(borderRadius),
++        borderSide: BorderSide(color: primary, width: 2),
++      ),
++      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+     );
+   }
++
++  static ChipThemeData _chipTheme(Color bg, Color primary, Color border) {
++    return ChipThemeData(
++      backgroundColor: bg,
++      selectedColor: primary.withAlpha(25), // ~0.1 opacity
++      side: BorderSide(color: border),
++      labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
++      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
++    );
++  }
++
++  static TabBarThemeData _tabBarTheme(Color primary, Color textSec) {
++    return TabBarThemeData(
++      labelColor: primary,
++      unselectedLabelColor: textSec,
++      indicatorSize: TabBarIndicatorSize.tab,
++      indicator: UnderlineTabIndicator(
++        borderSide: BorderSide(color: primary, width: 2),
++      ),
++      labelStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
++      unselectedLabelStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
++    );
++  }
++
++  static TextTheme _textTheme(Color mainText, Color subText) {
++    return TextTheme(
++      headlineLarge: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: mainText),
++      headlineMedium: TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: mainText),
++      titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: mainText),
++      titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: mainText),
++      bodyLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w400, color: mainText),
++      bodyMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w400, color: subText),
++      labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: subText),
++    );
++  }
++}
++
++class AppColors extends ThemeExtension<AppColors> {
++  final Color backgroundColor;
++  final Color cardColor;
++  final Color borderColor;
++  final Color primaryColor;
++  final Color secondaryColor;
++  final Color successColor;
++  final Color warningColor;
++  final Color adminGoldColor;
++  final Color textPrimary;
++  final Color textSecondary;
++
++  const AppColors({
++    required this.backgroundColor,
++    required this.cardColor,
++    required this.borderColor,
++    required this.primaryColor,
++    required this.secondaryColor,
++    required this.successColor,
++    required this.warningColor,
++    required this.adminGoldColor,
++    required this.textPrimary,
++    required this.textSecondary,
++  });
++
++  @override
++  AppColors copyWith({
++    Color? backgroundColor,
++    Color? cardColor,
++    Color? borderColor,
++    Color? primaryColor,
++    Color? secondaryColor,
++    Color? successColor,
++    Color? warningColor,
++    Color? adminGoldColor,
++    Color? textPrimary,
++    Color? textSecondary,
++  }) {
++    return AppColors(
++      backgroundColor: backgroundColor ?? this.backgroundColor,
++      cardColor: cardColor ?? this.cardColor,
++      borderColor: borderColor ?? this.borderColor,
++      primaryColor: primaryColor ?? this.primaryColor,
++      secondaryColor: secondaryColor ?? this.secondaryColor,
++      successColor: successColor ?? this.successColor,
++      warningColor: warningColor ?? this.warningColor,
++      adminGoldColor: adminGoldColor ?? this.adminGoldColor,
++      textPrimary: textPrimary ?? this.textPrimary,
++      textSecondary: textSecondary ?? this.textSecondary,
++    );
++  }
++
++  @override
++  AppColors lerp(ThemeExtension<AppColors>? other, double t) {
++    if (other is! AppColors) return this;
++    return AppColors(
++      backgroundColor: Color.lerp(backgroundColor, other.backgroundColor, t)!,
++      cardColor: Color.lerp(cardColor, other.cardColor, t)!,
++      borderColor: Color.lerp(borderColor, other.borderColor, t)!,
++      primaryColor: Color.lerp(primaryColor, other.primaryColor, t)!,
++      secondaryColor: Color.lerp(secondaryColor, other.secondaryColor, t)!,
++      successColor: Color.lerp(successColor, other.successColor, t)!,
++      warningColor: Color.lerp(warningColor, other.warningColor, t)!,
++      adminGoldColor: Color.lerp(adminGoldColor, other.adminGoldColor, t)!,
++      textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
++      textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
++    );
++  }
++}
++
++extension AppThemeExtension on BuildContext {
++  double get borderRadius => AppTheme.borderRadius;
++  AppColors get appTheme => Theme.of(this).extension<AppColors>()!;
++  AppColors get appColors => Theme.of(this).extension<AppColors>()!;
+ }
+diff --git a/lib/main.dart b/lib/main.dart
+index 09920b9..4ba2ef4 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -6,6 +6,7 @@ import 'providers/user_provider.dart';
+ import 'providers/event_provider.dart';
+ import 'providers/team_provider.dart';
+ import 'providers/recommendation_provider.dart';
++import 'providers/chat_provider.dart';
+ import 'screens/login_screen.dart';
+ 
+ void main() {
+@@ -24,11 +25,14 @@ class CatalystApp extends StatelessWidget {
+         ChangeNotifierProvider(create: (_) => EventProvider()),
+         ChangeNotifierProvider(create: (_) => TeamProvider()),
+         ChangeNotifierProvider(create: (_) => RecommendationProvider()),
++        ChangeNotifierProvider(create: (_) => ChatProvider()),
+       ],
+       child: MaterialApp(
+         title: 'Catalyst',
+         debugShowCheckedModeBanner: false,
+         theme: AppTheme.lightTheme,
++        darkTheme: AppTheme.darkTheme,
++        themeMode: ThemeMode.system,
+         home: const LoginScreen(),
+       ),
+     );
+diff --git a/lib/providers/auth_provider.dart b/lib/providers/auth_provider.dart
+index 50f93c5..8fa48e4 100644
+--- a/lib/providers/auth_provider.dart
++++ b/lib/providers/auth_provider.dart
+@@ -1,27 +1,34 @@
+ import 'package:flutter/material.dart';
+ 
++import '../services/app_repository.dart';
++
+ class AuthProvider with ChangeNotifier {
++  final AppRepository _repository = AppRepository.instance;
+   bool _isAuthenticated = false;
+   String? _userId;
+   String? _userEmail;
++  String? _userName;
+ 
+   bool get isAuthenticated => _isAuthenticated;
+   String? get userId => _userId;
+   String? get userEmail => _userEmail;
++  String? get userName => _userName;
+ 
+   Future<void> login(String email, String password) async {
+-    await Future.delayed(const Duration(milliseconds: 500));
++    final authResult = await _repository.login(email, password);
+     _isAuthenticated = true;
+-    _userId = 'user_${email.split('@')[0]}';
+-    _userEmail = email;
++    _userId = authResult.userId;
++    _userEmail = authResult.email;
++    _userName = authResult.name;
+     notifyListeners();
+   }
+ 
+-  Future<void> register(String email, String password) async {
+-    await Future.delayed(const Duration(milliseconds: 500));
++  Future<void> register(String email, String password, String name) async {
++    final authResult = await _repository.register(email, password, name);
+     _isAuthenticated = true;
+-    _userId = 'user_${email.split('@')[0]}';
+-    _userEmail = email;
++    _userId = authResult.userId;
++    _userEmail = authResult.email;
++    _userName = authResult.name;
+     notifyListeners();
+   }
+ 
+@@ -29,6 +36,7 @@ class AuthProvider with ChangeNotifier {
+     _isAuthenticated = false;
+     _userId = null;
+     _userEmail = null;
++    _userName = null;
+     notifyListeners();
+   }
+ }
+diff --git a/lib/providers/event_provider.dart b/lib/providers/event_provider.dart
+index 8b55151..75e2d48 100644
+--- a/lib/providers/event_provider.dart
++++ b/lib/providers/event_provider.dart
+@@ -5,16 +5,21 @@ import '../services/mock_data_service.dart';
+ class EventProvider with ChangeNotifier {
+   List<Event> _events = [];
+   Event? _selectedEvent;
++  bool _isLoading = false;
+ 
+   List<Event> get events => _events;
+   Event? get selectedEvent => _selectedEvent;
++  bool get isLoading => _isLoading;
+ 
+   EventProvider() {
+-    loadEvents();
++    // Defer loading so we don't call notifyListeners during build
++    _events = MockDataService.getEvents();
+   }
+ 
+   void loadEvents() {
++    _isLoading = true;
+     _events = MockDataService.getEvents();
++    _isLoading = false;
+     notifyListeners();
+   }
+ 
+diff --git a/lib/providers/recommendation_provider.dart b/lib/providers/recommendation_provider.dart
+index 32cbc1d..c4856a2 100644
+--- a/lib/providers/recommendation_provider.dart
++++ b/lib/providers/recommendation_provider.dart
+@@ -7,15 +7,20 @@ import '../services/mock_data_service.dart';
+ class RecommendationProvider with ChangeNotifier {
+   List<Team> _recommendedTeams = [];
+   List<User> _recommendedMembers = [];
+-  Map<String, MatchExplanation> _matchExplanations = {};
++  final Map<String, MatchExplanation> _matchExplanations = {};
++  bool _isLoading = false;
+ 
+   List<Team> get recommendedTeams => _recommendedTeams;
+   List<User> get recommendedMembers => _recommendedMembers;
++  bool get isLoading => _isLoading;
+ 
+-  void loadRecommendations(String eventId) {
++  void loadRecommendations(String eventId, {String? userId}) {
++    _isLoading = true;
++    notifyListeners();
+     _recommendedTeams = MockDataService.getSampleTeams(eventId);
+     _recommendedMembers = MockDataService.getSampleUsers();
+     _generateMatchExplanations();
++    _isLoading = false;
+     notifyListeners();
+   }
+ 
+diff --git a/lib/providers/team_provider.dart b/lib/providers/team_provider.dart
+index 24ea551..cc310bf 100644
+--- a/lib/providers/team_provider.dart
++++ b/lib/providers/team_provider.dart
+@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
+ import '../models/team.dart';
+ import '../models/role_slot.dart';
+ import '../models/skill.dart';
+-import '../services/mock_data_service.dart';
+ 
+ class TeamProvider with ChangeNotifier {
+   Team? _myTeam;
+   List<RoleSlot> _createTeamSlots = [];
+   String _teamName = '';
++  bool _isLoadingTeam = false;
+ 
+   Team? get myTeam => _myTeam;
+   List<RoleSlot> get createTeamSlots => _createTeamSlots;
+   String get teamName => _teamName;
++  bool get isLoadingTeam => _isLoadingTeam;
+ 
+   void setTeamName(String name) {
+     _teamName = name;
+@@ -37,6 +38,15 @@ class TeamProvider with ChangeNotifier {
+   List<Map<String, dynamic>> _joinRequests = [];
+   List<Map<String, dynamic>> get joinRequests => _joinRequests;
+ 
++  Future<void> loadMyTeam(String userId) async {
++    _isLoadingTeam = true;
++    notifyListeners();
++    // Mock delay
++    await Future.delayed(const Duration(milliseconds: 300));
++    _isLoadingTeam = false;
++    notifyListeners();
++  }
++
+   Future<void> createTeam(String eventId, String leaderId) async {
+     await Future.delayed(const Duration(milliseconds: 500));
+     
+diff --git a/lib/screens/create_team_screen.dart b/lib/screens/create_team_screen.dart
+index 0d1b609..efe9f7b 100644
+--- a/lib/screens/create_team_screen.dart
++++ b/lib/screens/create_team_screen.dart
+@@ -101,9 +101,9 @@ class _CreateTeamScreenState extends State<CreateTeamScreen> {
+   @override
+   Widget build(BuildContext context) {
+     return Container(
+-      decoration: BoxDecoration(
++      decoration: const BoxDecoration(
+         color: AppTheme.backgroundColor,
+-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
++        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+       ),
+       child: DraggableScrollableSheet(
+         initialChildSize: 0.9,
+@@ -115,7 +115,7 @@ class _CreateTeamScreenState extends State<CreateTeamScreen> {
+             children: [
+               Container(
+                 padding: const EdgeInsets.all(16),
+-                decoration: BoxDecoration(
++                decoration: const BoxDecoration(
+                   color: AppTheme.cardColor,
+                   border: Border(
+                     bottom: BorderSide(color: AppTheme.borderColor),
+@@ -241,7 +241,7 @@ class _CreateTeamScreenState extends State<CreateTeamScreen> {
+                               ),
+                               const SizedBox(height: 16),
+                               DropdownButtonFormField<String>(
+-                                value: _selectedCommitment,
++                                initialValue: _selectedCommitment,
+                                 decoration: const InputDecoration(
+                                   labelText: 'Minimum Commitment',
+                                 ),
+@@ -276,7 +276,7 @@ class _CreateTeamScreenState extends State<CreateTeamScreen> {
+               ),
+               Container(
+                 padding: const EdgeInsets.all(20),
+-                decoration: BoxDecoration(
++                decoration: const BoxDecoration(
+                   color: AppTheme.cardColor,
+                   border: Border(
+                     top: BorderSide(color: AppTheme.borderColor),
+diff --git a/lib/screens/event_selection_screen.dart b/lib/screens/event_selection_screen.dart
+index b76d916..53ef56f 100644
+--- a/lib/screens/event_selection_screen.dart
++++ b/lib/screens/event_selection_screen.dart
+@@ -62,7 +62,7 @@ class EventSelectionScreen extends StatelessWidget {
+                                   color: AppTheme.primaryColor.withOpacity(0.1),
+                                   borderRadius: BorderRadius.circular(8),
+                                 ),
+-                                child: Icon(
++                                child: const Icon(
+                                   Icons.event,
+                                   color: AppTheme.primaryColor,
+                                   size: 24,
+@@ -95,7 +95,7 @@ class EventSelectionScreen extends StatelessWidget {
+                           const SizedBox(height: 8),
+                           Row(
+                             children: [
+-                              Icon(
++                              const Icon(
+                                 Icons.location_on,
+                                 size: 16,
+                                 color: AppTheme.textSecondary,
+diff --git a/lib/screens/login_screen.dart b/lib/screens/login_screen.dart
+index 7b069d8..7caba5e 100644
+--- a/lib/screens/login_screen.dart
++++ b/lib/screens/login_screen.dart
+@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
+ import '../providers/auth_provider.dart';
+ import '../core/theme.dart';
+ import 'profile_setup_screen.dart';
++import 'main_shell.dart';
++import 'admin_dashboard_screen.dart';
+ 
+ class LoginScreen extends StatefulWidget {
+   const LoginScreen({super.key});
+@@ -11,30 +13,45 @@ class LoginScreen extends StatefulWidget {
+   State<LoginScreen> createState() => _LoginScreenState();
+ }
+ 
+-class _LoginScreenState extends State<LoginScreen> {
++class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStateMixin {
+   final _emailController = TextEditingController();
+   final _passwordController = TextEditingController();
+   final _nameController = TextEditingController();
++  
+   bool _isLogin = true;
+   bool _isLoading = false;
++  bool _obscurePassword = true;
++
++  late AnimationController _fadeController;
++  late Animation<double> _fadeAnimation;
++
++  @override
++  void initState() {
++    super.initState();
++    _fadeController = AnimationController(
++        vsync: this, duration: const Duration(milliseconds: 600));
++    _fadeAnimation = CurvedAnimation(parent: _fadeController, curve: Curves.easeIn);
++    _fadeController.forward();
++  }
+ 
+   @override
+   void dispose() {
+     _emailController.dispose();
+     _passwordController.dispose();
+     _nameController.dispose();
++    _fadeController.dispose();
+     super.dispose();
+   }
+ 
+   Future<void> _handleSubmit() async {
+-    if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
++    if (_emailController.text.trim().isEmpty || _passwordController.text.trim().isEmpty) {
+       ScaffoldMessenger.of(context).showSnackBar(
+         const SnackBar(content: Text('Please fill in all fields')),
+       );
+       return;
+     }
+ 
+-    if (!_isLogin && _nameController.text.isEmpty) {
++    if (!_isLogin && _nameController.text.trim().isEmpty) {
+       ScaffoldMessenger.of(context).showSnackBar(
+         const SnackBar(content: Text('Please enter your name')),
+       );
+@@ -46,20 +63,24 @@ class _LoginScreenState extends State<LoginScreen> {
+     try {
+       final authProvider = context.read<AuthProvider>();
+       if (_isLogin) {
+-        await authProvider.login(_emailController.text, _passwordController.text);
++        await authProvider.login(_emailController.text.trim(), _passwordController.text.trim());
++        if (mounted) {
++          Navigator.of(context).pushReplacement(
++            MaterialPageRoute(builder: (_) => const MainShell()),
++          );
++        }
+       } else {
+-        await authProvider.register(_emailController.text, _passwordController.text);
+-      }
+-
+-      if (mounted) {
+-        Navigator.of(context).pushReplacement(
+-          MaterialPageRoute(
+-            builder: (_) => ProfileSetupScreen(
+-              email: _emailController.text,
+-              name: _isLogin ? 'User' : _nameController.text,
++        await authProvider.register(_emailController.text.trim(), _passwordController.text.trim(), _nameController.text.trim());
++        if (mounted) {
++          Navigator.of(context).pushReplacement(
++            MaterialPageRoute(
++              builder: (_) => ProfileSetupScreen(
++                email: _emailController.text.trim(),
++                name: _nameController.text.trim(),
++              ),
+             ),
+-          ),
+-        );
++          );
++        }
+       }
+     } finally {
+       if (mounted) {
+@@ -71,98 +92,199 @@ class _LoginScreenState extends State<LoginScreen> {
+   @override
+   Widget build(BuildContext context) {
+     return Scaffold(
++      backgroundColor: AppTheme.backgroundColor,
+       body: SafeArea(
+         child: Center(
+           child: SingleChildScrollView(
+-            padding: const EdgeInsets.all(24),
+-            child: Column(
+-              mainAxisAlignment: MainAxisAlignment.center,
+-              children: [
+-                Icon(
+-                  Icons.group,
+-                  size: 72,
+-                  color: AppTheme.primaryColor,
+-                ),
+-                const SizedBox(height: 16),
+-                Text(
+-                  'Catalyst',
+-                  style: Theme.of(context).textTheme.headlineLarge,
+-                ),
+-                const SizedBox(height: 8),
+-                Text(
+-                  'Team Matching for Hackathons',
+-                  style: Theme.of(context).textTheme.bodyMedium,
+-                ),
+-                const SizedBox(height: 40),
+-                Card(
+-                  child: Padding(
+-                    padding: const EdgeInsets.all(24),
+-                    child: Column(
+-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+-                      children: [
+-                        Text(
+-                          _isLogin ? 'Welcome Back' : 'Create Account',
+-                          style: Theme.of(context).textTheme.titleLarge,
+-                          textAlign: TextAlign.center,
++            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
++            child: FadeTransition(
++              opacity: _fadeAnimation,
++              child: Column(
++                mainAxisAlignment: MainAxisAlignment.center,
++                children: [
++                  // Illustration / Icon
++                  Container(
++                    width: 100,
++                    height: 100,
++                    decoration: BoxDecoration(
++                      color: AppTheme.primaryColor.withOpacity(0.1),
++                      shape: BoxShape.circle,
++                    ),
++                    child: const Icon(
++                      Icons.diversity_3_rounded,
++                      size: 56,
++                      color: AppTheme.primaryColor,
++                    ),
++                  ),
++                  const SizedBox(height: 24),
++                  Text(
++                    'Catalyst',
++                    style: Theme.of(context).textTheme.headlineLarge?.copyWith(
++                          color: AppTheme.primaryColor,
++                          fontWeight: FontWeight.w800,
++                          letterSpacing: -0.5,
+                         ),
+-                        const SizedBox(height: 24),
+-                        if (!_isLogin) ...[
+-                          TextField(
+-                            controller: _nameController,
+-                            decoration: const InputDecoration(
+-                              labelText: 'Full Name',
+-                              prefixIcon: Icon(Icons.person),
+-                            ),
+-                          ),
+-                          const SizedBox(height: 16),
+-                        ],
+-                        TextField(
+-                          controller: _emailController,
+-                          decoration: const InputDecoration(
+-                            labelText: 'Email',
+-                            prefixIcon: Icon(Icons.email),
+-                          ),
+-                          keyboardType: TextInputType.emailAddress,
++                  ),
++                  const SizedBox(height: 8),
++                  Text(
++                    'Balance the team, build the future.',
++                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
++                          color: AppTheme.textSecondary,
+                         ),
+-                        const SizedBox(height: 16),
+-                        TextField(
+-                          controller: _passwordController,
+-                          decoration: const InputDecoration(
+-                            labelText: 'Password',
+-                            prefixIcon: Icon(Icons.lock),
++                  ),
++                  const SizedBox(height: 48),
++
++                  // Login / Register Toggle
++                  Container(
++                    decoration: BoxDecoration(
++                      color: AppTheme.borderColor.withOpacity(0.5),
++                      borderRadius: BorderRadius.circular(999),
++                    ),
++                    padding: const EdgeInsets.all(4),
++                    child: Row(
++                      children: [
++                        Expanded(
++                          child: GestureDetector(
++                            onTap: () => setState(() => _isLogin = true),
++                            child: Container(
++                              padding: const EdgeInsets.symmetric(vertical: 12),
++                              decoration: BoxDecoration(
++                                color: _isLogin ? AppTheme.cardColor : Colors.transparent,
++                                borderRadius: BorderRadius.circular(999),
++                                boxShadow: _isLogin
++                                    ? [
++                                        BoxShadow(
++                                          color: Colors.black.withOpacity(0.05),
++                                          blurRadius: 4,
++                                          offset: const Offset(0, 2),
++                                        )
++                                      ]
++                                    : null,
++                              ),
++                              child: Center(
++                                child: Text(
++                                  'Login',
++                                  style: TextStyle(
++                                    fontWeight: _isLogin ? FontWeight.w700 : FontWeight.w500,
++                                    color: _isLogin ? AppTheme.textPrimary : AppTheme.textSecondary,
++                                  ),
++                                ),
++                              ),
++                            ),
+                           ),
+-                          obscureText: true,
+                         ),
+-                        const SizedBox(height: 24),
+-                        ElevatedButton(
+-                          onPressed: _isLoading ? null : _handleSubmit,
+-                          child: _isLoading
+-                              ? const SizedBox(
+-                                  height: 20,
+-                                  width: 20,
+-                                  child: CircularProgressIndicator(
+-                                    strokeWidth: 2,
+-                                    color: Colors.white,
++                        Expanded(
++                          child: GestureDetector(
++                            onTap: () => setState(() => _isLogin = false),
++                            child: Container(
++                              padding: const EdgeInsets.symmetric(vertical: 12),
++                              decoration: BoxDecoration(
++                                color: !_isLogin ? AppTheme.cardColor : Colors.transparent,
++                                borderRadius: BorderRadius.circular(999),
++                                boxShadow: !_isLogin
++                                    ? [
++                                        BoxShadow(
++                                          color: Colors.black.withOpacity(0.05),
++                                          blurRadius: 4,
++                                          offset: const Offset(0, 2),
++                                        )
++                                      ]
++                                    : null,
++                              ),
++                              child: Center(
++                                child: Text(
++                                  'Register',
++                                  style: TextStyle(
++                                    fontWeight: !_isLogin ? FontWeight.w700 : FontWeight.w500,
++                                    color: !_isLogin ? AppTheme.textPrimary : AppTheme.textSecondary,
+                                   ),
+-                                )
+-                              : Text(_isLogin ? 'Login' : 'Register'),
+-                        ),
+-                        const SizedBox(height: 16),
+-                        TextButton(
+-                          onPressed: () {
+-                            setState(() => _isLogin = !_isLogin);
+-                          },
+-                          child: Text(
+-                            _isLogin
+-                                ? 'Don\'t have an account? Register'
+-                                : 'Already have an account? Login',
++                                ),
++                              ),
++                            ),
+                           ),
+                         ),
+                       ],
+                     ),
+                   ),
+-                ),
+-              ],
++                  const SizedBox(height: 32),
++
++                  // Form Fields
++                  if (!_isLogin) ...[
++                    TextField(
++                      controller: _nameController,
++                      decoration: const InputDecoration(
++                        hintText: 'Full Name',
++                        prefixIcon: Icon(Icons.person_outline),
++                      ),
++                    ),
++                    const SizedBox(height: 16),
++                  ],
++                  TextField(
++                    controller: _emailController,
++                    decoration: const InputDecoration(
++                      hintText: 'Email Address',
++                      prefixIcon: Icon(Icons.email_outlined),
++                    ),
++                    keyboardType: TextInputType.emailAddress,
++                  ),
++                  const SizedBox(height: 16),
++                  TextField(
++                    controller: _passwordController,
++                    decoration: InputDecoration(
++                      hintText: 'Password',
++                      prefixIcon: const Icon(Icons.lock_outline),
++                      suffixIcon: IconButton(
++                        icon: Icon(
++                          _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
++                          color: AppTheme.textSecondary,
++                        ),
++                        onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
++                      ),
++                    ),
++                    obscureText: _obscurePassword,
++                  ),
++                  const SizedBox(height: 32),
++
++                  // Submit Button
++                  SizedBox(
++                    width: double.infinity,
++                    height: 54,
++                    child: ElevatedButton(
++                      onPressed: _isLoading ? null : _handleSubmit,
++                      style: ElevatedButton.styleFrom(
++                        shape: RoundedRectangleBorder(
++                          borderRadius: BorderRadius.circular(16),
++                        ),
++                      ),
++                      child: _isLoading
++                          ? const SizedBox(
++                              width: 24,
++                              height: 24,
++                              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
++                            )
++                          : Text(
++                              _isLogin ? 'Sign In' : 'Create Account',
++                              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
++                            ),
++                    ),
++                  ),
++                  const SizedBox(height: 32),
++
++                  // Admin Entry Point
++                  TextButton.icon(
++                    onPressed: () {
++                      Navigator.of(context).push(MaterialPageRoute(
++                        builder: (_) => const AdminDashboardScreen(),
++                      ));
++                    },
++                    icon: const Icon(Icons.admin_panel_settings_outlined, size: 18),
++                    label: const Text('Admin Access'),
++                    style: TextButton.styleFrom(
++                      foregroundColor: AppTheme.textSecondary,
++                    ),
++                  ),
++                ],
++              ),
+             ),
+           ),
+         ),
+diff --git a/lib/screens/match_explanation_screen.dart b/lib/screens/match_explanation_screen.dart
+index 1019d73..29f5879 100644
+--- a/lib/screens/match_explanation_screen.dart
++++ b/lib/screens/match_explanation_screen.dart
+@@ -69,7 +69,7 @@ class MatchExplanationScreen extends StatelessWidget {
+                           const SizedBox(height: 8),
+                           Text(
+                             '${explanation.overallMatch.toInt()}% compatibility',
+-                            style: TextStyle(
++                            style: const TextStyle(
+                               fontSize: 18,
+                               fontWeight: FontWeight.w700,
+                               color: AppTheme.primaryColor,
+@@ -88,7 +88,7 @@ class MatchExplanationScreen extends StatelessWidget {
+                         children: [
+                           Row(
+                             children: [
+-                              Icon(
++                              const Icon(
+                                 Icons.code,
+                                 color: AppTheme.primaryColor,
+                                 size: 20,
+@@ -140,7 +140,7 @@ class MatchExplanationScreen extends StatelessWidget {
+                         children: [
+                           Row(
+                             children: [
+-                              Icon(
++                              const Icon(
+                                 Icons.schedule,
+                                 color: AppTheme.primaryColor,
+                                 size: 20,
+@@ -175,7 +175,7 @@ class MatchExplanationScreen extends StatelessWidget {
+                         children: [
+                           Row(
+                             children: [
+-                              Icon(
++                              const Icon(
+                                 Icons.flag,
+                                 color: AppTheme.primaryColor,
+                                 size: 20,
+@@ -207,7 +207,7 @@ class MatchExplanationScreen extends StatelessWidget {
+           ),
+           Container(
+             padding: const EdgeInsets.all(20),
+-            decoration: BoxDecoration(
++            decoration: const BoxDecoration(
+               color: AppTheme.cardColor,
+               border: Border(
+                 top: BorderSide(color: AppTheme.borderColor),
+diff --git a/lib/screens/my_team_screen.dart b/lib/screens/my_team_screen.dart
+index ad45570..c1a8008 100644
+--- a/lib/screens/my_team_screen.dart
++++ b/lib/screens/my_team_screen.dart
+@@ -89,7 +89,7 @@ class MyTeamScreen extends StatelessWidget {
+                     const SizedBox(height: 8),
+                     Row(
+                       children: [
+-                        Icon(
++                        const Icon(
+                           Icons.people,
+                           size: 16,
+                           color: AppTheme.textSecondary,
+@@ -100,7 +100,7 @@ class MyTeamScreen extends StatelessWidget {
+                           style: Theme.of(context).textTheme.bodyMedium,
+                         ),
+                         const SizedBox(width: 16),
+-                        Icon(
++                        const Icon(
+                           Icons.info_outline,
+                           size: 16,
+                           color: AppTheme.primaryColor,
+@@ -108,7 +108,7 @@ class MyTeamScreen extends StatelessWidget {
+                         const SizedBox(width: 4),
+                         Text(
+                           '${team.openSlots} ${team.openSlots == 1 ? "slot" : "slots"} open',
+-                          style: TextStyle(
++                          style: const TextStyle(
+                             fontSize: 14,
+                             color: AppTheme.primaryColor,
+                             fontWeight: FontWeight.w600,
+@@ -163,7 +163,7 @@ class MyTeamScreen extends StatelessWidget {
+                               children: [
+                                 CircleAvatar(
+                                   backgroundColor: AppTheme.primaryColor.withOpacity(0.1),
+-                                  child: Icon(
++                                  child: const Icon(
+                                     Icons.person,
+                                     color: AppTheme.primaryColor,
+                                   ),
+diff --git a/lib/screens/profile_setup_screen.dart b/lib/screens/profile_setup_screen.dart
+index 26f66e6..fa29d80 100644
+--- a/lib/screens/profile_setup_screen.dart
++++ b/lib/screens/profile_setup_screen.dart
+@@ -134,7 +134,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
+                                 ),
+                                 Text(
+                                   '${userProvider.availabilityHours.toInt()}h',
+-                                  style: TextStyle(
++                                  style: const TextStyle(
+                                     fontSize: 16,
+                                     fontWeight: FontWeight.w700,
+                                     color: AppTheme.primaryColor,
+@@ -163,7 +163,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
+                     Consumer<UserProvider>(
+                       builder: (context, userProvider, _) {
+                         return DropdownButtonFormField<String>(
+-                          value: userProvider.commitmentLevel,
++                          initialValue: userProvider.commitmentLevel,
+                           decoration: const InputDecoration(
+                             prefixIcon: Icon(Icons.flag),
+                           ),
+@@ -200,7 +200,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
+             ),
+             Container(
+               padding: const EdgeInsets.all(20),
+-              decoration: BoxDecoration(
++              decoration: const BoxDecoration(
+                 color: AppTheme.cardColor,
+                 border: Border(
+                   top: BorderSide(color: AppTheme.borderColor),
+diff --git a/lib/widgets/availability_badge.dart b/lib/widgets/availability_badge.dart
+index cb8829d..fae339d 100644
+--- a/lib/widgets/availability_badge.dart
++++ b/lib/widgets/availability_badge.dart
+@@ -23,7 +23,7 @@ class AvailabilityBadge extends StatelessWidget {
+       child: Row(
+         mainAxisSize: MainAxisSize.min,
+         children: [
+-          Icon(
++          const Icon(
+             Icons.schedule,
+             size: 14,
+             color: AppTheme.primaryColor,
+@@ -31,7 +31,7 @@ class AvailabilityBadge extends StatelessWidget {
+           const SizedBox(width: 4),
+           Text(
+             '${hours.toInt()}h/day',
+-            style: TextStyle(
++            style: const TextStyle(
+               fontSize: 13,
+               fontWeight: FontWeight.w600,
+               color: AppTheme.primaryColor,
+diff --git a/lib/widgets/match_progress_bar.dart b/lib/widgets/match_progress_bar.dart
+index 2a6e412..b7e80e1 100644
+--- a/lib/widgets/match_progress_bar.dart
++++ b/lib/widgets/match_progress_bar.dart
+@@ -28,7 +28,7 @@ class MatchProgressBar extends StatelessWidget {
+                 ),
+                 Text(
+                   '${percentage.toInt()}%',
+-                  style: TextStyle(
++                  style: const TextStyle(
+                     fontSize: 14,
+                     fontWeight: FontWeight.w700,
+                     color: AppTheme.primaryColor,
+@@ -43,7 +43,7 @@ class MatchProgressBar extends StatelessWidget {
+             value: percentage / 100,
+             minHeight: 8,
+             backgroundColor: AppTheme.borderColor,
+-            valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primaryColor),
++            valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.primaryColor),
+           ),
+         ),
+       ],
+diff --git a/lib/widgets/recommendation_card.dart b/lib/widgets/recommendation_card.dart
+index 94e357f..4de4a41 100644
+--- a/lib/widgets/recommendation_card.dart
++++ b/lib/widgets/recommendation_card.dart
+@@ -1,8 +1,6 @@
+ import 'package:flutter/material.dart';
+ import '../models/team.dart';
+ import '../models/user.dart';
+-import '../core/theme.dart';
+-import 'skill_chip.dart';
+ import 'availability_badge.dart';
+ import 'commitment_badge.dart';
+ import 'match_progress_bar.dart';
+diff --git a/pubspec.lock b/pubspec.lock
+index 62c23b6..71c1594 100644
+--- a/pubspec.lock
++++ b/pubspec.lock
+@@ -17,6 +17,13 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "2.1.2"
++  catalyst_backend:
++    dependency: "direct main"
++    description:
++      path: backend
++      relative: true
++    source: path
++    version: "0.1.0"
+   characters:
+     dependency: transitive
+     description:
+@@ -119,10 +126,10 @@ packages:
+     dependency: transitive
+     description:
+       name: matcher
+-      sha256: "12956d0ad8390bbcc63ca2e1469c0619946ccb52809807067a7020d57e647aa6"
++      sha256: dc0b7dc7651697ea4ff3e69ef44b0407ea32c487a39fff6a4004fa585e901861
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.12.18"
++    version: "0.12.19"
+   material_color_utilities:
+     dependency: transitive
+     description:
+@@ -212,10 +219,10 @@ packages:
+     dependency: transitive
+     description:
+       name: test_api
+-      sha256: "93167629bfc610f71560ab9312acdda4959de4df6fac7492c89ff0d3886f6636"
++      sha256: "8161c84903fd860b26bfdefb7963b3f0b68fee7adea0f59ef805ecca346f0c7a"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.7.9"
++    version: "0.7.10"
+   vector_math:
+     dependency: transitive
+     description:
+diff --git a/pubspec.yaml b/pubspec.yaml
+index e80befe..2befd90 100644
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -12,6 +12,8 @@ dependencies:
+   provider: ^6.1.1
+   intl: ^0.18.1
+   cupertino_icons: ^1.0.2
++  catalyst_backend:
++    path: backend
+ 
+ dev_dependencies:
+   flutter_test:
+diff --git a/test/widget_test.dart b/test/widget_test.dart
+index 5ce90f6..dd54748 100644
+--- a/test/widget_test.dart
++++ b/test/widget_test.dart
+@@ -13,7 +13,7 @@ import 'package:catalyst_2/main.dart';
+ void main() {
+   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+     // Build our app and trigger a frame.
+-    await tester.pumpWidget(const MyApp());
++    await tester.pumpWidget(const CatalystApp());
+ 
+     // Verify that our counter starts at 0.
+     expect(find.text('0'), findsOneWidget);

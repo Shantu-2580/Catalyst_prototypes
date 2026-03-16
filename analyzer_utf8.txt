@@ -1,0 +1,96 @@
+﻿Analyzing Catslyst...                                           
+
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\event_selection_screen.dart:62:64 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:73:37 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:200:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:203:18 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:216:26 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:219:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:243:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:250:13 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\screens\events_tab.dart:252:25 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:253:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:254:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:257:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:301:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:307:20 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:323:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\events_tab.dart:329:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\home_tab.dart:169:16 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\home_tab.dart:255:20 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\home_tab.dart:275:16 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:110:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:140:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:157:63 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:187:63 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\screens\main_shell.dart:86:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\main_shell.dart:88:19 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\main_shell.dart:89:18 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\screens\main_shell.dart:91:22 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\screens\main_shell.dart:92:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\main_shell.dart:93:22 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\main_shell.dart:95:23 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\main_shell.dart:115:37 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\main_shell.dart:125:25 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\messages_screen.dart:124:38 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\messages_screen.dart:409:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\messages_screen.dart:410:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\messages_screen.dart:455:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\messages_screen.dart:477:36 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\my_team_screen.dart:25:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\my_team_screen.dart:165:74 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\my_team_screen.dart:193:57 - deprecated_member_use
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:35:18 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:43:26 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:48:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:56:13 - prefer_const_constructors
+   info - Use 'const' literals as arguments to constructors of '@immutable' classes - lib\screens\profile_tab.dart:57:25 - prefer_const_literals_to_create_immutables
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:62:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:65:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:89:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:90:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:99:26 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:100:30 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:188:17 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:216:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:254:18 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:257:11 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:266:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_tab.dart:276:12 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_view_screen.dart:24:16 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_view_screen.dart:44:32 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_view_screen.dart:51:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\profile_view_screen.dart:121:23 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\teams_tab.dart:52:16 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\teams_tab.dart:117:30 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\teams_tab.dart:199:15 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\teams_tab.dart:202:18 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\teams_tab.dart:234:30 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\teams_tab.dart:242:25 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\teams_tab.dart:281:36 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\teams_tab.dart:344:16 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\teams_tab.dart:382:21 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\teams_tab.dart:418:16 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\teams_tab.dart:429:11 - prefer_const_constructors
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\availability_badge.dart:17:38 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\availability_badge.dart:20:40 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\commitment_badge.dart:31:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\commitment_badge.dart:34:24 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\role_slot_card.dart:48:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\skill_chip.dart:23:44 - deprecated_member_use
+
+flutter : 78 issues found. 
+(ran in 1.6s)
+At line:1 char:1
++ flutter analyze > 
+analyzer_output.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (78 issu  
+  es found. (ran in 1.6s):   
+ String) [], RemoteExcept    
+ion
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
